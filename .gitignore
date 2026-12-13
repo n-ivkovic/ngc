@@ -1,12 +1,1 @@
-*
-!.gitignore
-!README.md
-!CONTRIBUTING.md
-!LICENSE
-!CMakeLists.txt
-!makefile
-!src/**
-!man/**
-!test/**
-!.img/**
-!*/
+build/
