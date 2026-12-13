@@ -30,30 +30,35 @@ Error outputs from `ngc-asm` are formatted as `<input-path>[:<line-number>]: <me
 
 Expected error outputs in **.err** files do not include `<input-path>`, so are formatted as `[:<line-number>]: <message>`.
 
-## CLI usage
+## CTest usage
+
+To run all tests via CTest, in the main project directory:
 
 ```
-$ ./test.sh [-ap] <path>
+$ cmake --build build
+$ ctest --test-dir build
 ```
 
-| Option             | Description |
-| ---                | ---         |
-| `<path>`           | Path to `ngc-asm` executable. |
-| `-a`, `--ascii`    | Print ASCII-only text, do not print Unicode text. |
-| `-p`, `--no-color` | Print uncoloured text. |
+## Single test CLI usage
 
-### Output
+To run a single test:
 
-On completion, the script prints the number of passed tests.
+```
+$ ./test.sh <exe_path> <test_dir> <test_name>
+```
 
-If any tests failed, the script will also print the number of failed tests and the path of each failed test.
+| Option        | Description |
+| ---           | ---         |
+| `<exe_path>`  | Path to `ngc-asm` executable. |
+| `<test_dir>`  | Directory of test to run: `positive` or `negative`. |
+| `<test_name>` | Name of test within directory to execute. |
 
-### Exit statuses
+Exit statuses:
 
 | Value | Description |
 | ---   | ---         |
-| 0     | Tests passed. |
-| 1     | Tests failed. |
+| 0     | Test passed. |
+| 1     | Test failed. |
 | 2     | Invalid command options. |
 | 3     | Invalid test structure. |
 

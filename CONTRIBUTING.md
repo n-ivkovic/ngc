@@ -15,7 +15,7 @@ Please adhere to the following when contributing:
 
 Please adhere to the following when contributing to `ngc-asm`:
 
-- Ensure contributions do not cause any tests to begin failing. Tests can be executed using `make test-asm`.
+- Ensure contributions do not cause any tests to begin failing. Tests can be executed using `ctest --test-dir build`.
 - Ensure end-to-end tests are updated to reflect any changes to expected output.
 - Contributions introducing new functionality or error results are recommended to contribute new accompanying end-to-end tests, but are not required to. The project owner will consider what tests need to be created or updated before merging contributions.
 

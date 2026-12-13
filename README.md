@@ -199,11 +199,12 @@ The following emulator features are being considered, but not guaranteed to be i
 - Unit tests.
 - Windows support. Possibly would not include support for memory-mapped files.
 
-## Installation
+## Build and install
 
 Ensure the following is available on your system:
 
-- GCC or clang. To use clang, `CC=clang` must be passed to make commands.
+- CMake.
+- A C compiler, such as GCC or Clang.
 - An [X/Open Curses](https://pubs.opengroup.org/onlinepubs/7908799/xcurses/curses.h.html) implementation such as ncurses or PDCurses. This is required for the emulator only.
 
 Clone and build:
@@ -211,30 +212,33 @@ Clone and build:
 ```
 $ git clone https://github.com/n-ivkovic/ngc
 $ cd ngc
-$ make
+$ cmake -S . -B build
+$ cmake --build build
 ```
 
 Run without installing:
 ```
-$ ./ngc-asm code.asm | ./ngc-emu
+$ ./build/ngc-asm code.asm | ./build/ngc-emu
 ```
 
 Install and run:
 ```
-# make install
+# cmake --install build
 $ ngc-asm code.asm | ngc-emu
 ```
 
 Update after installing:
 ```
 $ git pull origin
-$ make
-# make install
+$ cmake -S . -B build
+$ cmake --build build
+# cmake --install build
 ```
 
-Additional options:
+Run tests:
 ```
-$ make help
+$ cmake --build build
+$ ctest --test-dir build
 ```
 
 ## Contributing
