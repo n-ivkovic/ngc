@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.14)
 project(NGC C)
 
 set(CMAKE_C_STANDARD 99)
@@ -54,21 +54,36 @@ if (Curses_FOUND)
     install(TARGETS ngc-emu RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 
 else()
-    message(SEND_ERROR "Cannot build ngc-emu - Curses library not found")
+    message(SEND_ERROR "Curses: Library not found. Cannot build ngc-emu")
 endif()
 
 enable_testing()
 
-# ngc-asm - positive approval tests
-file(GLOB NGC_ASM_TEST_POSITIVE_IN CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/test/asm/positive/*.in")
-foreach(test_in ${NGC_ASM_TEST_POSITIVE_IN})
-    get_filename_component(test_name "${test_in}" NAME_WE)
-    add_test(NAME "asm/positive/${test_name}" COMMAND "${PROJECT_SOURCE_DIR}/test/asm/test.sh" "$<TARGET_FILE:ngc-asm>" positive "${test_name}")
-endforeach()
+# ngc-asm - end-to-end approval tests
+set(asm_tests_dir "${PROJECT_SOURCE_DIR}/test/asm")
+foreach(test_type positive negative)
 
-# ngc-asm - negative approval tests
-file(GLOB NGC_ASM_TEST_NEGATIVE_IN CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/test/asm/negative/*.in")
-foreach(test_in ${NGC_ASM_TEST_NEGATIVE_IN})
-    get_filename_component(test_name "${test_in}" NAME_WE)
-    add_test(NAME "asm/negative/${test_name}" COMMAND "${PROJECT_SOURCE_DIR}/test/asm/test.sh" "$<TARGET_FILE:ngc-asm>" negative "${test_name}")
+    # Validate dir for test type exists
+    set(tests_type_dir "${asm_tests_dir}/${test_type}")
+    if (NOT IS_DIRECTORY ${tests_type_dir})
+        message(SEND_ERROR "${tests_type_dir}: Directory not found. Cannot add ngc-asm tests")
+        continue()
+    endif()
+
+    # Add test for each .in file in dir for test type
+    file(GLOB tests_in CONFIGURE_DEPENDS "${tests_type_dir}/*.in")
+    foreach(test_in ${tests_in})
+        get_filename_component(test_name "${test_in}" NAME_WE)
+        set(test_slug "${test_type}/${test_name}")
+        add_test(
+            NAME "asm/${test_slug}"
+            COMMAND
+                "${CMAKE_COMMAND}"
+                "-DASM_EXE=$<TARGET_FILE:ngc-asm>"
+                "-DASM_TEST_SLUG=${test_slug}"
+                "-DOUTPUT_DIR=${PROJECT_BINARY_DIR}/test/asm"
+                -P "${asm_tests_dir}/test.cmake"
+        )
+    endforeach()
+
 endforeach()

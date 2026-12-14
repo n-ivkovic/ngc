@@ -32,35 +32,25 @@ Expected error outputs in **.err** files do not include `<input-path>`, so are f
 
 ## CTest usage
 
-To run all tests via CTest, in the main project directory:
+To run tests via CTest, in the main project directory:
 
 ```
 $ cmake --build build
 $ ctest --test-dir build
 ```
 
-## Single test CLI usage
-
-To run a single test:
+Each test is run using [test.cmake](./test.cmake).
+The CMake script can be run independently as follows:
 
 ```
-$ ./test.sh <exe_path> <test_dir> <test_name>
+$ cmake -DASM_EXE=... -DASM_TEST_SLUG=... -DOUTPUT_DIR=... -P ./test.cmake
 ```
 
-| Option        | Description |
-| ---           | ---         |
-| `<exe_path>`  | Path to `ngc-asm` executable. |
-| `<test_dir>`  | Directory of test to run: `positive` or `negative`. |
-| `<test_name>` | Name of test within directory to execute. |
-
-Exit statuses:
-
-| Value | Description |
-| ---   | ---         |
-| 0     | Test passed. |
-| 1     | Test failed. |
-| 2     | Invalid command options. |
-| 3     | Invalid test structure. |
+| Argument        | Description |
+| ---             | ---         |
+| `ASM_EXE`       | Path to `ngc-asm` executable. |
+| `ASM_TEST_SLUG` | Directory and name of test to run, e.g. `positive/define_key`. |
+| `OUTPUT_DIR`    | Path to directory to write files containing actual and expected stdout + stderr during test run. |
 
 ## Contributing
 
